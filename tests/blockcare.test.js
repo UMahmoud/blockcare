@@ -70,9 +70,19 @@ test('End-to-end FHIR encryption, consent lifecycle, tamper detection, offline s
       assert.equal(r.status, 200, `Expected 200 for ${staticPath}`);
     }
 
-    // Ensure server source & keys are blocked from static serving
-    const forbidden = await fetch(`${baseUrl}/server/index.js`);
-    assert.equal(forbidden.status, 403);
+    // Ensure server source, .env secrets, scripts, and internal files are blocked from static serving
+    for (const blockedPath of [
+      '/server/index.js',
+      '/.env',
+      '/.env.example',
+      '/.data/master.key',
+      '/package.json',
+      '/scripts/init-db.js',
+      '/deploy/blockcare.service',
+    ]) {
+      const forbidden = await fetch(`${baseUrl}${blockedPath}`);
+      assert.equal(forbidden.status, 403, `Expected 403 for ${blockedPath}`);
+    }
 
     // 2. Register a new patient (FHIR Patient encrypted + anchored)
     const regRes = await fetch(`${baseUrl}/api/fhir/Patient`, {

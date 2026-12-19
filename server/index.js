@@ -34,9 +34,32 @@ const MIME_TYPES = {
   '.map': 'application/json',
 };
 
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
+
+const PUBLIC_ROOT_FILES = new Set([
+  '/index.html',
+  '/manifest.webmanifest',
+  '/sw.js',
+]);
+
+const PUBLIC_DIR_PREFIXES = [
+  '/css/',
+  '/fonts/',
+  '/images/',
+  '/js/',
+  '/pages/',
+  '/partials/',
+  '/vendors/',
+];
+
 function sendJson(res, statusCode, data) {
   const body = JSON.stringify(data);
   res.writeHead(statusCode, {
+    ...SECURITY_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
   });
@@ -73,42 +96,59 @@ function getActorFromHeaders(req, body = {}) {
   };
 }
 
-function serveStaticFile(req, res, pathname) {
-  // Block access to server source, data keys, git, contracts, or docs
-  const normalized = path.posix.normalize(pathname === '/' ? '/index.html' : pathname);
+function isPublicStaticPath(normalizedPath) {
   if (
-    normalized.startsWith('/server/') ||
-    normalized.startsWith('/.data') ||
-    normalized.startsWith('/.git') ||
-    normalized.startsWith('/tests/') ||
-    normalized.includes('..')
+    !normalizedPath.startsWith('/') ||
+    normalizedPath.includes('..') ||
+    normalizedPath.includes('\\') ||
+    normalizedPath.includes('\0') ||
+    normalizedPath.split('/').some((segment) => segment.startsWith('.'))
   ) {
-    res.writeHead(403, { 'Content-Type': 'text/plain' });
+    return false;
+  }
+  if (PUBLIC_ROOT_FILES.has(normalizedPath)) return true;
+  return PUBLIC_DIR_PREFIXES.some((prefix) => normalizedPath.startsWith(prefix));
+}
+
+function serveStaticFile(req, res, pathname) {
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(pathname);
+  } catch {
+    res.writeHead(400, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain' });
+    res.end('Bad Request');
+    return;
+  }
+
+  // Strictly allowlist public PWA frontend files/directories (blocks .env, .data, server/, scripts/, etc.)
+  const normalized = path.posix.normalize(decodedPath === '/' ? '/index.html' : decodedPath);
+  if (!isPublicStaticPath(normalized)) {
+    res.writeHead(403, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain' });
     res.end('Forbidden');
     return;
   }
 
-  const filePath = path.join(ROOT_DIR, normalized);
-  if (!filePath.startsWith(ROOT_DIR)) {
-    res.writeHead(403, { 'Content-Type': 'text/plain' });
+  const filePath = path.resolve(ROOT_DIR, `.${normalized}`);
+  if (!filePath.startsWith(ROOT_DIR + path.sep)) {
+    res.writeHead(403, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain' });
     res.end('Forbidden');
     return;
   }
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      res.writeHead(404, { 'Content-Type': 'text/plain' });
+      res.writeHead(404, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain' });
       res.end('Not Found');
       return;
     }
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    const headers = { 'Content-Type': contentType };
+    const headers = { ...SECURITY_HEADERS, 'Content-Type': contentType };
 
-    // Service worker must never be aggressively cached by HTTP cache
+    // Service worker must never be stale-cached by browsers or CDN proxies (e.g. Cloudflare)
     if (normalized === '/sw.js') {
-      headers['Cache-Control'] = 'no-cache';
+      headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
       headers['Service-Worker-Allowed'] = '/';
     } else if (ext === '.html') {
       headers['Cache-Control'] = 'no-cache';
