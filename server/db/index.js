@@ -1,7 +1,6 @@
 'use strict';
 
 const path = require('node:path');
-const { SqliteAdapter } = require('./sqlite');
 const { PostgresAdapter } = require('./postgres');
 
 async function createDatabase(options = {}) {
@@ -12,6 +11,8 @@ async function createDatabase(options = {}) {
     return pg;
   }
 
+  // Lazy-load built-in node:sqlite only when running without PostgreSQL (requires Node 22+)
+  const { SqliteAdapter } = require('./sqlite');
   const dbPath =
     options.dbPath ||
     process.env.BLOCKCARE_DB_PATH ||

@@ -4,7 +4,7 @@
   "description": "BlockCare Northwest Nigeria — Offline-first HL7 FHIR R4 EMR with AES-256-GCM encryption, PostgreSQL, and verifiable Base Sepolia ledger anchoring.",
   "main": "server/index.js",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "start": "node server/index.js",
