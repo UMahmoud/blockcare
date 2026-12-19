@@ -1,0 +1,170 @@
+/* BlockCare NW Nigeria — Pitch Deck Navy / Green / Gold + Offline PWA Enhancements */
+
+:root {
+  --bc-navy: #0b4467;
+  --bc-green: #22b14c;
+  --bc-gold: #e6b31e;
+  --bc-danger: #d9534f;
+}
+
+.bc-brand-title {
+  color: var(--bc-navy) !important;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.bc-brand-title span {
+  color: var(--bc-green);
+}
+
+.bc-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.bc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.bc-pill-online {
+  background: rgba(34, 177, 76, 0.12);
+  color: #157332;
+  border-color: rgba(34, 177, 76, 0.35);
+}
+
+.bc-pill-offline {
+  background: rgba(230, 179, 30, 0.2);
+  color: #8a6400;
+  border-color: rgba(230, 179, 30, 0.55);
+}
+
+.bc-pill-queue {
+  background: rgba(11, 68, 103, 0.1);
+  color: var(--bc-navy);
+  border-color: rgba(11, 68, 103, 0.25);
+  cursor: pointer;
+}
+
+.bc-pill-ledger {
+  background: rgba(11, 68, 103, 0.08);
+  color: var(--bc-navy);
+  border-color: rgba(11, 68, 103, 0.2);
+}
+
+.bc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.bc-dot-online { background: var(--bc-green); }
+.bc-dot-offline { background: var(--bc-gold); }
+
+.bc-role-select {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--bc-navy);
+  border: 1px solid rgba(11, 68, 103, 0.28);
+  border-radius: 8px;
+  padding: 0.32rem 0.6rem;
+  background: #ffffff;
+}
+
+.bc-hash-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+.bc-draft-banner {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.bc-toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1080;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 380px;
+}
+
+.bc-toast {
+  background: var(--bc-navy);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  font-size: 0.85rem;
+  border-left: 4px solid var(--bc-green);
+}
+
+.bc-toast.bc-toast-warn {
+  border-left-color: var(--bc-gold);
+}
+
+.bc-toast.bc-toast-error {
+  border-left-color: var(--bc-danger);
+}
+
+.bc-fhir-pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 8px;
+  max-height: 360px;
+  overflow: auto;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.btn-bc-navy {
+  background-color: var(--bc-navy);
+  border-color: var(--bc-navy);
+  color: #fff;
+}
+
+.btn-bc-navy:hover {
+  background-color: #08334e;
+  border-color: #08334e;
+  color: #fff;
+}
+
+.btn-bc-green {
+  background-color: var(--bc-green);
+  border-color: var(--bc-green);
+  color: #fff;
+}
+
+.btn-bc-green:hover {
+  background-color: #1a943e;
+  border-color: #1a943e;
+  color: #fff;
+}

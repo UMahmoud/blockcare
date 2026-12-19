@@ -1,0 +1,20 @@
+[Unit]
+Description=BlockCare NW Nigeria Clinical EMR (FHIR + Verifiable Ledger PWA)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=blockcare
+WorkingDirectory=/opt/blockcare
+EnvironmentFile=/opt/blockcare/.env
+ExecStart=/usr/bin/node /opt/blockcare/server/index.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/blockcare/.data
+
+[Install]
+WantedBy=multi-user.target

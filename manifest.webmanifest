@@ -1,0 +1,24 @@
+{
+  "name": "BlockCare — NW Nigeria Clinical EMR",
+  "short_name": "BlockCare",
+  "description": "Offline-first HL7 FHIR R4 clinical records with verifiable hash-chained consent & audit ledger for Northwest Nigeria.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f5f7",
+  "theme_color": "#0b4467",
+  "icons": [
+    {
+      "src": "/images/blockcare-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}

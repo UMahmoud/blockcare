@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="#0b4467">
+  <title>Consent &amp; Cryptographic Ledger — BlockCare</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/images/blockcare-icon.svg">
+  <link rel="stylesheet" href="/vendors/feather/feather.css">
+  <link rel="stylesheet" href="/vendors/mdi/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="/vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="/vendors/typicons/typicons.css">
+  <link rel="stylesheet" href="/vendors/simple-line-icons/css/simple-line-icons.css">
+  <link rel="stylesheet" href="/vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="/css/vertical-layout-light/style.css">
+  <link rel="stylesheet" href="/css/blockcare-pwa.css">
+</head>
+
+<body>
+  <div class="container-scroller">
+    <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex align-items-top flex-row">
+      <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+        <div class="me-3">
+          <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-bs-toggle="minimize">
+            <span class="icon-menu"></span>
+          </button>
+        </div>
+        <div>
+          <a class="navbar-brand brand-logo" href="/index.html">
+            <h2 class="mb-0 bc-brand-title">Block<span>Care</span></h2>
+          </a>
+          <a class="navbar-brand brand-logo-mini" href="/index.html">
+            <img src="/images/blockcare-icon.svg" alt="BlockCare" style="width:28px;height:28px;" />
+          </a>
+        </div>
+      </div>
+      <div class="navbar-menu-wrapper d-flex align-items-center justify-content-between">
+        <div class="d-none d-xl-block">
+          <h4 class="mb-0 fw-bold" style="color:#0b4467;">Patient Consent (USSD/SMS) &amp; Verifiable Audit Ledger</h4>
+          <small class="text-muted">Zero-PII SHA-256 hash chain signed with Ed25519 · EVM-ready (BlockCareLedger.sol)</small>
+        </div>
+        <div id="bc-navbar-controls" class="ms-auto"></div>
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-bs-toggle="offcanvas">
+          <span class="mdi mdi-menu"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container-fluid page-body-wrapper">
+      <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <ul class="nav">
+          <li class="nav-item"><a class="nav-link" href="/index.html"><i class="mdi mdi-grid-large menu-icon"></i><span class="menu-title">Dashboard</span></a></li>
+          <li class="nav-item nav-category">Clinical Workflow</li>
+          <li class="nav-item"><a class="nav-link" href="/pages/forms/Add-patient-form.html"><i class="menu-icon mdi mdi-account-plus-outline"></i><span class="menu-title">Register Patient</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/pages/forms/record-form.html"><i class="menu-icon mdi mdi-clipboard-pulse-outline"></i><span class="menu-title">Add Clinical Visit</span></a></li>
+          <li class="nav-item nav-category">FHIR Records</li>
+          <li class="nav-item"><a class="nav-link" href="/pages/tables/Patients-table.html"><i class="menu-icon mdi mdi-account-group-outline"></i><span class="menu-title">Patients &amp; FHIR</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/pages/tables/Physician-table.html"><i class="menu-icon mdi mdi-stethoscope"></i><span class="menu-title">Physicians</span></a></li>
+          <li class="nav-item nav-category">Trust &amp; Consent</li>
+          <li class="nav-item active"><a class="nav-link" href="/pages/ledger/audit-consent.html"><i class="menu-icon mdi mdi-shield-check-outline"></i><span class="menu-title">Consent &amp; Ledger</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/pages/samples/login.html"><i class="menu-icon mdi mdi-account-switch-outline"></i><span class="menu-title">Switch Role</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                      <h4 class="card-title mb-1">Cryptographic Ledger Status</h4>
+                      <span id="ledger-chain-valid" class="badge badge-opacity-success">Verifying...</span>
+                      <span class="ms-2 small text-muted">Blocks: <strong id="ledger-block-count">--</strong></span>
+                      <span class="ms-2 small text-muted">Signer Key: <span class="bc-hash-code" id="ledger-pubkey">--</span></span>
+                      <span class="ms-2 small text-muted">Network: <strong id="ledger-network">--</strong></span>
+                      <span class="ms-2 small text-muted" id="ledger-contract-wrap"></span>
+                    </div>
+                    <button type="button" class="btn btn-bc-navy" id="bc-run-full-audit-btn">
+                      <i class="mdi mdi-shield-search"></i> Run Full Tamper-Detection Audit
+                    </button>
+                  </div>
+                  <div id="bc-audit-result-banner" class="d-none"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-lg-7 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Patient Consent Grants (Cross-Clinic Access Control)</h4>
+                  <form id="bc-consent-request-form" class="row g-2 mb-3">
+                    <div class="col-md-5">
+                      <select id="bc-consent-patient-select" class="form-control form-control-sm"></select>
+                    </div>
+                    <div class="col-md-4">
+                      <select id="bc-consent-physician-select" class="form-control form-control-sm"></select>
+                    </div>
+                    <div class="col-md-3">
+                      <button type="submit" class="btn btn-sm btn-bc-navy w-100">Request OTP</button>
+                    </div>
+                  </form>
+
+                  <div class="table-responsive">
+                    <table class="table table-sm">
+                      <thead>
+                        <tr>
+                          <th>Patient</th>
+                          <th>Physician</th>
+                          <th>Status</th>
+                          <th>Ledger</th>
+                          <th>Patient Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="bc-consent-table-body">
+                        <tr><td colspan="5" class="text-muted">Loading consent grants...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Simulated USSD / SMS Outbox</h4>
+                  <p class="card-description small">Preview of OTP consent prompts &amp; SMS prescription codes (Termii / Africa's Talking ready)</p>
+                  <div id="bc-sms-outbox-list" style="max-height:360px;overflow:auto;">
+                    <p class="text-muted small">Loading messages...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Verifiable Append-Only Ledger Blocks (Zero PII)</h4>
+                  <p class="card-description small">Every FHIR record creation, consent grant/revocation, and bundle read is cryptographically hash-chained and Ed25519-signed.</p>
+                  <div class="table-responsive">
+                    <table class="table table-hover table-sm">
+                      <thead>
+                        <tr>
+                          <th>Block</th>
+                          <th>Event</th>
+                          <th>Resource</th>
+                          <th>Patient Pseudo ID</th>
+                          <th>SHA-256 Payload Hash</th>
+                          <th>Block Hash</th>
+                          <th>On-Chain Tx</th>
+                          <th>Timestamp</th>
+                        </tr>
+                      </thead>
+                      <tbody id="bc-ledger-blocks-body">
+                        <tr><td colspan="7" class="text-muted">Loading ledger blocks...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <div class="d-sm-flex justify-content-center justify-content-sm-between">
+            <span class="text-muted">BlockCare NW Nigeria · Zero-PII Verifiable Audit Ledger</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendors/js/vendor.bundle.base.js"></script>
+  <script src="/js/off-canvas.js"></script>
+  <script src="/js/hoverable-collapse.js"></script>
+  <script src="/js/template.js"></script>
+  <script src="/js/blockcare-offline.js"></script>
+  <script src="/js/blockcare-app.js"></script>
+</body>
+
+</html>
