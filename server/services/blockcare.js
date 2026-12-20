@@ -77,7 +77,7 @@ class BlockCareService {
       {
         id: 'clerk-kano-1',
         role: 'clerk',
-        full_name: 'Salim Suleiman',
+        full_name: 'Front Desk Officer (Kano)',
         specialty: 'Front Desk / Records Officer',
         license_no: 'BC-CLK-001',
         clinic_id: 'clinic-kano-1',

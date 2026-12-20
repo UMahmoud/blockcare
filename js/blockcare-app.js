@@ -15,7 +15,7 @@
       role: 'clerk',
       actorId: 'clerk-kano-1',
       clinicId: 'clinic-kano-1',
-      displayName: 'Salim Suleiman',
+      displayName: 'Front Desk / Clerk',
       label: 'Front Desk / Clerk (Kano Central)',
     },
     physician: {
@@ -152,8 +152,6 @@
       setActiveProfileKey(e.target.value);
       const prof = getActiveProfile();
       showToast(`Switched active role to ${prof.label}`);
-      const greet = document.getElementById('bc-welcome-name');
-      if (greet) greet.textContent = prof.displayName;
     });
 
     const toggleOffline = document.getElementById('bc-toggle-offline');
@@ -183,9 +181,6 @@
         showToast('All clinic records are up to date.');
       }
     });
-
-    const greet = document.getElementById('bc-welcome-name');
-    if (greet) greet.textContent = getActiveProfile().displayName;
   }
 
   // ---------------- PAGE: DASHBOARD (index.html) ----------------

@@ -1,6 +1,6 @@
 'use strict';
 
-const SHELL_CACHE = 'blockcare-shell-v1';
+const SHELL_CACHE = 'blockcare-shell-v2';
 const API_CACHE = 'blockcare-api-v1';
 
 const APP_SHELL_ASSETS = [
